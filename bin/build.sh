@@ -45,6 +45,10 @@ rsync -a \
 	--exclude '.DS_Store' \
 	--exclude 'dist' \
 	--exclude 'bin' \
+	--exclude 'CLAUDE.md' \
+	--exclude 'CLAUDE.local.md' \
+	--exclude 'AGENTS.md' \
+	--exclude '.claude' \
 	"$ROOT/" "$STAGE/$SLUG/"
 
 mkdir -p "$ROOT/dist"

@@ -77,7 +77,12 @@ final class AutoPurge {
 		 */
 		return (array) apply_filters(
 			'pbcc/cloudflare/builder_actions',
-			array( 'bricks_save_post' => 'postId' )
+			array(
+				'bricks_save_post'         => 'postId',
+				// Oxygen writes post meta and fires save_post by hand, never
+				// post_updated, so it is caught here like Bricks.
+				'ct_save_components_tree' => 'post_id',
+			)
 		);
 	}
 
@@ -178,7 +183,8 @@ final class AutoPurge {
 		}
 
 		// phpcs:disable WordPress.Security.NonceVerification.Missing
-		$action = isset( $_POST['action'] ) ? sanitize_key( wp_unslash( $_POST['action'] ) ) : '';
+		// Oxygen sends action and post_id in the query string, Bricks in the body.
+		$action = isset( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : '';
 
 		if ( '' === $action ) {
 			return;
@@ -189,7 +195,7 @@ final class AutoPurge {
 				continue;
 			}
 
-			$post_id = isset( $_POST[ $param ] ) ? absint( wp_unslash( $_POST[ $param ] ) ) : 0;
+			$post_id = isset( $_REQUEST[ $param ] ) ? absint( wp_unslash( $_REQUEST[ $param ] ) ) : 0;
 			// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 			// The builder verified its own nonce before saving; by shutdown the

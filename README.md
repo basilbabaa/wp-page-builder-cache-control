@@ -2,7 +2,7 @@
 
 Cache purge controls inside page builders that hide the WordPress admin bar.
 
-Bricks and Etch take over the full viewport and suppress the admin bar, so the purge
+Bricks, Etch, Avada Live and Oxygen take over the full viewport and suppress the admin bar, so the purge
 menus contributed by caching plugins are unreachable without leaving the
 builder. This plugin puts equivalent controls into the builder's own toolbar,
 and optionally consolidates the scattered cache menus in the admin bar into one.
@@ -295,6 +295,36 @@ Turn it off with `add_filter( 'pbcc/log_purges', '__return_false' );`.
 - Tooltips use the native `title` attribute. Feedback (busy / success / error) is
   the same self-contained CSS as Bricks and uses `currentColor`.
 - Tested against Etch 1.7.1 with the Etch theme 0.0.7.
+
+## Avada integration notes
+
+- Avada Live loads an outer builder frame (`?fb-edit=1`) and a preview iframe.
+  Gated on `fusion_is_builder_frame() && ! fusion_is_preview_frame()`.
+- Avada empties the script and style queues in its builder frame at
+  `wp_enqueue_scripts` priority 100, then adds its own at 997, so the surface
+  enqueues at 1001.
+- One icon left of Avada's Support (?) icon opens a menu (Clear All Caches, the
+  preview link, each cache). The toolbar is an Underscore template that Avada
+  re-renders when the page changes, so a light observer re-mounts the menu.
+- Unsaved changes are read from Avada's Save button (`data-disabled="false"`).
+- Avada's tooltips are CSS on `.has-tooltip` and hide on `.active`; the toggle
+  takes `.active` while open, with no fade-out.
+- Avada Live saves go through `wp_update_post`, so the core hooks already
+  auto-purge them. Layout sections and global elements are non-public post types
+  and are skipped.
+- Tested against Avada 7.17.2 with Avada Builder 3.17.2.
+
+## Oxygen integration notes
+
+- Oxygen (classic) defines `SHOW_CT_BUILDER` for the builder (`?ct_builder=true`)
+  and `OXYGEN_IFRAME` for its canvas iframe (`&oxygen_iframe=true`); the surface
+  runs only when the first is set and the second is not.
+- The top bar (`#oxygen-topbar`) is server-rendered. The controls go in their own
+  group just left of `.oxygen-undo-redo-menus`.
+- Saves go through admin-ajax `ct_save_components_tree` with `action` and
+  `post_id` in the query string; it writes post meta and fires `save_post` by
+  hand, never `post_updated`, so auto-purge watches the action by name.
+- Tested against Oxygen 4.9.8.
 
 ## Development
 

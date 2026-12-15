@@ -4,6 +4,27 @@ All notable changes to this project are documented here.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] — 2026-12-14
+
+### Added
+- **Avada Live builder.** One Cache Control icon in Avada's top bar, left of the
+  Support (?) icon, opens a menu: Clear All Caches, Copy Uncached Preview Link, then
+  each cache. Avada's bar is icon-only, so a menu fits it better than one icon per
+  cache. While the page has unsaved changes the menu says to save first and its
+  buttons stay disabled. The tooltip hides at once when the menu opens.
+- **Oxygen (classic) builder.** One icon per cache in Oxygen's top bar, just left of
+  Undo / Redo, like Bricks. Oxygen's icons have no tooltips, so these carry their
+  own: they fade in on hover, vanish on click, then show the result.
+- **Auto-purge on Oxygen saves.** Oxygen saves through admin-ajax
+  (`ct_save_components_tree`), writes post meta and fires `save_post` by hand, so the
+  core `post_updated` hook never sees it. It is now watched like Bricks' save.
+
+### Changed
+- Builder save actions are read from the whole request, not only the POST body:
+  Oxygen sends its action and post id in the query string.
+- First stable release: in production on every Bricks, Etch, Avada, Beaver Builder,
+  Elementor, Oxygen, Pro and YOOtheme site of the fleet that it was written for.
+
 ## [0.11.1] — 2026-10-27
 
 ### Fixed

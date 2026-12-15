@@ -15,8 +15,10 @@ use PageBuilderCacheControl\Admin\SettingsPage;
 use PageBuilderCacheControl\Bypass\Manager;
 use PageBuilderCacheControl\Cloudflare\AutoPurge;
 use PageBuilderCacheControl\Rest\Controller;
+use PageBuilderCacheControl\Surfaces\AvadaSurface;
 use PageBuilderCacheControl\Surfaces\BricksSurface;
 use PageBuilderCacheControl\Surfaces\EtchSurface;
+use PageBuilderCacheControl\Surfaces\OxygenSurface;
 use PageBuilderCacheControl\Surfaces\Surface;
 use PageBuilderCacheControl\Updates\Updater;
 
@@ -71,7 +73,7 @@ final class Plugin {
 		 *
 		 * @param Surface[] $surfaces Registered surfaces.
 		 */
-		$surfaces = apply_filters( 'pbcc/surfaces', array( new BricksSurface(), new EtchSurface() ) );
+		$surfaces = apply_filters( 'pbcc/surfaces', array( new BricksSurface(), new EtchSurface(), new AvadaSurface(), new OxygenSurface() ) );
 
 		return array_values(
 			array_filter(

@@ -1,0 +1,171 @@
+/**
+ * Cache Control menu inside the Avada Live builder toolbar.
+ *
+ * The toggle borrows Avada's own toolbar link styling (it is an <a> in the same
+ * list as Avada's icons); only the icon size and the drop-down are styled here.
+ * The drop-down takes the toolbar's background colour (set by avada.js).
+ *
+ * @package PageBuilderCacheControl
+ */
+
+.fusion-builder-live-toolbar .pbcc-avada {
+	position: relative;
+}
+
+.fusion-builder-live-toolbar .pbcc-avada__toggle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.fusion-builder-live-toolbar .pbcc-avada__toggle svg {
+	display: block;
+	width: 22px;
+	height: 22px;
+}
+
+.fusion-builder-live-toolbar .pbcc-avada.is-open .pbcc-avada__toggle {
+	background-color: rgba( 255, 255, 255, 0.08 );
+}
+
+.fusion-builder-live-toolbar .pbcc-avada__menu {
+	display: none;
+	/* Avada positions nested toolbar lists itself; hold ours just under the bar, left edge on the icon. */
+	position: absolute !important;
+	top: 100% !important;
+	left: 0 !important;
+	right: auto !important;
+	bottom: auto !important;
+	z-index: 100000;
+	min-width: 260px;
+	margin: 0;
+	padding: 6px 0;
+	list-style: none;
+	background: var( --pbcc-avada-bg, #1d2327 );
+	color: #fff;
+	border-radius: 0 0 4px 4px;
+	box-shadow: 0 8px 24px rgba( 0, 0, 0, 0.35 );
+}
+
+.fusion-builder-live-toolbar .pbcc-avada.is-open .pbcc-avada__menu {
+	display: block;
+}
+
+.fusion-builder-live-toolbar .pbcc-avada__menu li {
+	display: block;
+	float: none;
+	width: auto;
+	height: auto;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.fusion-builder-live-toolbar .pbcc-avada__note {
+	display: none !important;
+	padding: 8px 16px 10px !important;
+	font-size: 12px;
+	line-height: 1.45;
+	color: #fbbf24;
+	white-space: normal;
+}
+
+.fusion-builder-live-toolbar .pbcc-avada.has-unsaved .pbcc-avada__note {
+	display: block !important;
+}
+
+.fusion-builder-live-toolbar .pbcc-avada__item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	padding: 9px 16px;
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	font-size: 13px;
+	line-height: 1.3;
+	text-align: left;
+	white-space: nowrap;
+	cursor: pointer;
+	appearance: none;
+}
+
+.fusion-builder-live-toolbar .pbcc-avada__item:hover,
+.fusion-builder-live-toolbar .pbcc-avada__item:focus-visible {
+	background-color: rgba( 255, 255, 255, 0.1 );
+}
+
+.fusion-builder-live-toolbar .pbcc-avada__item:focus-visible {
+	outline: 1px solid currentColor;
+	outline-offset: -3px;
+}
+
+.fusion-builder-live-toolbar .pbcc-avada.has-unsaved .pbcc-avada__item,
+.fusion-builder-live-toolbar .pbcc-avada__item:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.fusion-builder-live-toolbar .pbcc-avada.has-unsaved .pbcc-avada__item:hover {
+	background: none;
+}
+
+.fusion-builder-live-toolbar .pbcc-avada__row--all {
+	margin-bottom: 4px !important;
+	padding-bottom: 4px !important;
+	border-bottom: 1px solid rgba( 255, 255, 255, 0.12 ) !important;
+}
+
+.fusion-builder-live-toolbar .pbcc-avada__row--all .pbcc-avada__label {
+	font-weight: 600;
+}
+
+.fusion-builder-live-toolbar .pbcc-avada__icon {
+	flex: 0 0 auto;
+	line-height: 0;
+}
+
+.fusion-builder-live-toolbar .pbcc-avada__icon svg {
+	display: block;
+	width: 17px;
+	height: 17px;
+}
+
+.fusion-builder-live-toolbar .pbcc-avada__row.is-busy .pbcc-avada__icon {
+	animation: pbcc-avada-pulse 0.9s ease-in-out infinite;
+}
+
+.fusion-builder-live-toolbar .pbcc-avada__row.is-success .pbcc-avada__item {
+	color: #22c55e;
+}
+
+.fusion-builder-live-toolbar .pbcc-avada__row.is-error .pbcc-avada__item {
+	color: #ef4444;
+}
+
+@keyframes pbcc-avada-pulse {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.35;
+	}
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.fusion-builder-live-toolbar .pbcc-avada * {
+		animation: none !important;
+	}
+}
+
+/* Avada fades its tooltips out too; on click the menu opens, so drop ours at once. */
+.fusion-builder-live-toolbar .pbcc-avada__toggle.has-tooltip.active::before,
+.fusion-builder-live-toolbar .pbcc-avada__toggle.has-tooltip.active::after {
+	transition: none !important;
+	opacity: 0 !important;
+}
